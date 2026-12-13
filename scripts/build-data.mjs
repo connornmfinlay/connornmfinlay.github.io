@@ -32,7 +32,7 @@ const SANITIZE = (() => {
   try { return raw ? JSON.parse(raw) : null; } catch (e) { throw new Error(`sanitize config is not valid JSON: ${e.message}`); }
 })();
 
-const EXCLUDE_FROM_LIST = new Set(['connornmfinlay']);
+const EXCLUDE_FROM_LIST = new Set(['connornmfinlay', 'connornmfinlay.github.io']);
 const NEVER_READ = /(^|\/)(inventor(y|ies)|host_vars|group_vars|vars|keys?|secrets?[^/]*|\.env[^/]*|[^/]*openrc[^/]*|clouds\.ya?ml|[^/]*\.tfvars|[^/]*\.(pem|key|crt|p12))(\/|$)/i;
 
 async function gh(path, { raw = false } = {}) {

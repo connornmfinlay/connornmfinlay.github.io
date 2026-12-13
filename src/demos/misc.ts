@@ -181,7 +181,7 @@ export function mountApp(root: HTMLElement, repo: string, newTab = false) {
   const screen = root.querySelector<HTMLElement>('.screen')!;
   root.querySelector<HTMLButtonElement>('.launch')!.onclick = async () => {
     const ok = await fetch(src, { method: 'HEAD' }).then((r) => r.ok && (r.headers.get('content-type') || '').includes('html')).catch(() => false);
-    if (!ok) { screen.innerHTML = `<p class="muted pad">Demo build not available yet. Run <code>npm run apps</code>.</p>`; return; }
+    if (!ok) { screen.innerHTML = `<p class="muted pad">Live demo not available right now.</p>`; return; }
     // Apps that need cross-origin isolation (SQLite/wasm) can't run inside this page's iframe.
     if (newTab) { window.open(src, '_blank', 'noopener'); return; }
     screen.innerHTML = `<iframe src="${src}" title="${esc(repo)} live demo" allow="geolocation"></iframe>`;
