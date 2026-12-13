@@ -1,0 +1,146 @@
+{
+  "owner": "connornmfinlay",
+  "name": "Connor Finlay",
+  "role": "Infrastructure & DevOps engineer",
+  "tagline": "I automate Linux fleets, GPU nodes and security tooling, and build apps in between. Each project below is a live demo built from the repo itself.",
+  "links": {
+    "github": "https://github.com/connornmfinlay"
+  },
+  "sections": [
+    {
+      "id": "platform",
+      "title": "Platform & automation"
+    },
+    {
+      "id": "security",
+      "title": "Security"
+    },
+    {
+      "id": "apps",
+      "title": "Apps"
+    }
+  ],
+  "featured": [
+    {
+      "repo": "devops-agent-platform",
+      "section": "platform",
+      "demo": "agent",
+      "private": true,
+      "blurb": "GitOps-deployed AWS platform with an LLM ops agent that triages monitoring alerts and proposes the fix as a pull request.",
+      "tags": [
+        "AWS",
+        "GitOps",
+        "LLM agents"
+      ]
+    },
+    {
+      "repo": "homelab",
+      "section": "platform",
+      "demo": "ansible",
+      "private": true,
+      "blurb": "Fully automated Fedora home server on Podman. One bootstrap command deploys a media stack, music streaming, photo backup and a git mirror of every GitHub repo. Rerunnable and idempotent.",
+      "tags": [
+        "Ansible",
+        "Podman",
+        "Fedora"
+      ],
+      "showStructure": true
+    },
+    {
+      "repo": "rpi-cluster",
+      "section": "platform",
+      "demo": "ansible",
+      "blurb": "Day-to-day playbooks for a Raspberry Pi cluster: patching, SSH keys, users, Go toolchain and resource reporting.",
+      "tags": [
+        "Ansible",
+        "Raspberry Pi"
+      ]
+    },
+    {
+      "repo": "zap-testing-env",
+      "section": "security",
+      "demo": "tree",
+      "blurb": "One-command web security lab: ZAP, Juice Shop, DVWA and custom spider-test sites on a shared Docker network.",
+      "tags": [
+        "OWASP ZAP",
+        "Docker"
+      ]
+    },
+    {
+      "repo": "htb-alt",
+      "section": "security",
+      "demo": "tree",
+      "blurb": "Self-hosted HTB-style pentest range: a Kali attacker container, deliberately vulnerable targets on an isolated network, optional Windows AD and AWS sides, and a progress tracker CLI.",
+      "tags": [
+        "Pentesting",
+        "Kali",
+        "AD"
+      ]
+    },
+    {
+      "repo": "performance-review-ai",
+      "section": "security",
+      "demo": "none",
+      "private": true,
+      "blurb": "Undergraduate cyber security dissertation: red-teaming LLMs with garak and scoring the results across controlled experiment clusters.",
+      "tags": [
+        "LLM security",
+        "Research"
+      ]
+    },
+    {
+      "repo": "daily-keruv",
+      "section": "apps",
+      "demo": "app",
+      "blurb": "Daily habit app with streaks and an optional shared streak synced through Supabase.",
+      "tags": [
+        "Expo",
+        "React Native",
+        "TypeScript"
+      ],
+      "web": {
+        "deps": [
+          "react-native-web",
+          "react-dom"
+        ]
+      }
+    },
+    {
+      "repo": "moving-to-israel",
+      "section": "apps",
+      "demo": "app",
+      "blurb": "Planner for making aliyah, with local SQLite storage and an AI assistant behind a Cloudflare Worker proxy so the API key never ships in the app.",
+      "tags": [
+        "Expo",
+        "SQLite",
+        "Claude"
+      ],
+      "web": {
+        "wasm": true,
+        "newTab": true
+      }
+    },
+    {
+      "repo": "war-tracker",
+      "section": "apps",
+      "demo": "app",
+      "blurb": "Real-time conflict feed merged from many free sources, with de-duplication, Red Alert sirens and a live event map.",
+      "tags": [
+        "Expo",
+        "Real-time",
+        "Maps"
+      ]
+    },
+    {
+      "repo": "edc-visualisation",
+      "section": "apps",
+      "demo": "app",
+      "private": true,
+      "blurb": "Visualises EDC belt setups and handgun sizes for concealed carry.",
+      "tags": [
+        "Expo",
+        "React Native"
+      ]
+    }
+  ]
+}

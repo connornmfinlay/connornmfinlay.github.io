@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build-tmp/
+public/demos/
+src/data/generated.json
+sanitize.local.json
+review/

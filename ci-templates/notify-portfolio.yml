@@ -1,0 +1,21 @@
+# Copy into a featured repo as .github/workflows/notify-portfolio.yml.
+# On every push to the default branch it asks the portfolio repo to rebuild.
+#
+# Secret needed in the featured repo: PORTFOLIO_DISPATCH_TOKEN, a fine-grained PAT with
+# "Contents: read and write" on the portfolio repo only (repository_dispatch needs write).
+name: Notify portfolio
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}
+        run: |
+          gh api repos/connornmfinlay/connornmfinlay.github.io/dispatches \
+            -f event_type=repo-updated \
+            -F "client_payload[repo]=${{ github.event.repository.name }}"

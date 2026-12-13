@@ -1,0 +1,65 @@
+# Builds the portfolio and deploys it to GitHub Pages.
+# Runs on push, by hand, nightly, and whenever a featured repo sends a "repo-updated" dispatch
+# (see ci-templates/notify-portfolio.yml).
+#
+# Secrets:
+#   PORTFOLIO_TOKEN  fine-grained PAT, read-only "Contents" + "Metadata" on the featured repos
+#                    (private ones included, so their summaries and app builds work).
+#   SANITIZE_CONFIG  contents of your local sanitize.local.json. Without it, private repos are
+#                    published as blurb only (the build fails closed).
+name: Build & deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [repo-updated]
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+      GH_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+      SANITIZE_CONFIG: ${{ secrets.SANITIZE_CONFIG }}
+      APPS_DIR: /nonexistent          # forces fresh clones of each app repo
+      BASE_PATH: ''                   # set to /<repo> if this isn't the <user>.github.io repo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch GitHub data
+        run: npm run data
+      - name: Build app demos
+        run: npm run apps
+        continue-on-error: true       # one broken app shouldn't take the whole site down
+      - name: Build site
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
