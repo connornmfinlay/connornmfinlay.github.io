@@ -2,6 +2,16 @@
 
 A portfolio site where each featured project is a live demo built from its GitHub repo.
 
+## Pages
+
+| Path | Source | What it is |
+|---|---|---|
+| `/` | `index.html`, `src/home.ts` | Landing page: matrix rain, boot log and an interactive terminal (`help`, `neofetch`, `projects`, `open <repo>`, `sudo hire-me`, …) |
+| `/projects/` | `projects/index.html`, `src/projects.ts` | Every featured project with its demo, a filter (`/` focuses it, `?q=` pre-fills it) and the other public repos |
+| `/about/` | `about/index.html`, `src/about.ts` | About page: what I do, how I work, education, skills, contact |
+
+Shared nav, footer and contact buttons live in `src/shared.ts`. Old `/#<repo>` links redirect to `/projects/#<repo>`.
+
 | Demo | Repos | How it works |
 |---|---|---|
 | Playbook run | Ansible repos | Real plays, roles and task names parsed from the repo at build time, replayed as a simulated `ansible-playbook` run |

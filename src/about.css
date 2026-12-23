@@ -1,0 +1,34 @@
+/* ---------- about ---------- */
+.about { max-width: 1180px; }
+.about-hero { padding: 64px 0 24px; }
+.about-hero h1 { font-size: clamp(40px, 6vw, 64px); }
+.about-hero .avail { margin-top: 4px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; margin-top: 24px; }
+.prose h2 { margin-top: 44px; } .prose h2:first-child { margin-top: 0; }
+.prose p { font-size: 16.5px; line-height: 1.7; color: #c9d4df; max-width: 70ch; }
+.prose a { color: var(--accent2); border-bottom: 1px dashed #79c0ff66; }
+.prose a:hover { text-decoration: none; border-bottom-style: solid; }
+.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.pr { background: linear-gradient(180deg, var(--panel), var(--bg2)); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+.pr code { color: var(--accent); background: none; padding: 0; font-size: 12px; }
+.pr h3 { margin: 6px 0 4px; font-size: 16px; }
+.pr p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.edu { border-left: 3px solid var(--accent2); padding: 4px 0 4px 18px; }
+.edu h3 { margin: 0 0 4px; font-size: 17px; }
+.edu p { margin: 0; }
+.offclock { padding-left: 20px; color: #c9d4df; font-size: 16px; line-height: 1.7; }
+.offclock li { margin-bottom: 6px; } .offclock li::marker { color: var(--accent); content: '▸  '; }
+.side { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 18px; }
+.card-term { background: #070a0e; border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; box-shadow: 0 0 40px #7ee7870a; }
+.card-term .term-title { display: flex; justify-content: space-between; padding: 8px 12px; font: 12px var(--mono); color: var(--muted); background: #0d1218; border-bottom: 1px solid var(--line); }
+.card-term .tdots { display: flex; gap: 6px; } .card-term .tdots i { width: 10px; height: 10px; border-radius: 50%; }
+.card-term .tdots i:nth-child(1) { background: #ff7b72aa; } .card-term .tdots i:nth-child(2) { background: #e3b341aa; } .card-term .tdots i:nth-child(3) { background: #7ee787aa; }
+.card-term dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; padding: 14px 16px; font: 12.5px/1.5 var(--mono); }
+.card-term dt { color: var(--accent2); } .card-term dd { margin: 0; color: var(--fg); }
+.side .tags a { font-size: 12px; padding: 2px 9px; border-radius: 6px; background: #79c0ff14; color: var(--accent2); }
+.side .tags a:hover { text-decoration: none; background: #79c0ff2a; }
+@media (max-width: 960px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .principles { grid-template-columns: 1fr; }
+}

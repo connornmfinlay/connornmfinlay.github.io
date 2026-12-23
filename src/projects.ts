@@ -1,26 +1,9 @@
 import './style.css';
-import data from './data/generated.json';
+import { contactButtons, contactSection, D, type Featured, footer, hasDemo, nav, P, reveal } from './shared';
 import { ago, esc, LANG_COLORS } from './util';
 import { mountAnsible, type AnsibleData } from './demos/ansible';
 import { mountTerraform, type TerraformData } from './demos/terraform';
 import { mountAgent, mountApp, mountGpu, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
-
-type Featured = {
-  repo: string; section: string; demo: string; private: boolean; blurb: string; tags: string[];
-  language: string | null; pushedAt: string; url: string | null; stars: number | null;
-  languages: Record<string, number> | null; commitCount: number | null;
-  commits: { sha: string; message: string; date: string; url: string }[];
-  demoData: any; web?: { newTab?: boolean };
-};
-const D = data as unknown as Omit<typeof data, 'featured'> & { featured: Featured[] };
-type Profile = {
-  owner: string; name: string; role: string; tagline: string; headline?: string; availability?: string;
-  links: { github: string; linkedin?: string; email?: string };
-  highlights?: { title: string; text: string }[];
-  skills?: { group: string; items: string[] }[];
-  sections: { id: string; title: string }[];
-};
-const P = D.profile as unknown as Profile;
 
 const DEMO_LABEL: Record<string, string> = {
   ansible: 'playbook run', terraform: 'plan & apply', tree: 'repo explorer', gpu: 'health check',
@@ -34,15 +17,15 @@ function langBar(langs: [string, number][], cls = 'langbar') {
 
 function card(f: Featured) {
   const langs = Object.entries(f.languages || {}) as [string, number][];
-  const hasDemo = f.demo !== 'none' && (f.demoData || f.demo === 'agent' || f.demo === 'app');
-  const wide = hasDemo && f.demo !== 'app';
+  const live = hasDemo(f);
+  const wide = live && f.demo !== 'app';
   return `
-  <article class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform'].includes(f.demo) && f.demoData ? 'stack' : ''} ${f.demo === 'app' ? 'app-card' : ''}" id="${esc(f.repo)}">
+  <article data-search="${esc([f.repo, f.blurb, ...f.tags, f.language || ''].join(' ').toLowerCase())}" data-live="${live ? 1 : 0}" class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform'].includes(f.demo) && f.demoData ? 'stack' : ''} ${f.demo === 'app' ? 'app-card' : ''}" id="${esc(f.repo)}">
     <div class="info">
       <header>
         <h3>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.repo)}</a>` : esc(f.repo)}</h3>
         ${f.private ? '<span class="badge priv" title="Private repo: summary only">private</span>' : ''}
-        ${hasDemo ? `<span class="badge live">● ${esc(DEMO_LABEL[f.demo] || 'demo')}</span>` : ''}
+        ${live ? `<span class="badge live">● ${esc(DEMO_LABEL[f.demo] || 'demo')}</span>` : ''}
       </header>
       <p class="blurb">${esc(f.blurb)}</p>
       <div class="tags">${f.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -56,7 +39,7 @@ function card(f: Featured) {
       ${f.commits.length ? `<details class="commits"><summary>Recent commits</summary><ul>${f.commits.map((c) =>
         `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><code>${esc(c.sha)}</code></a> ${esc(c.message)} <span class="muted">${ago(c.date)}</span></li>`).join('')}</ul></details>` : ''}
     </div>
-    ${hasDemo ? `<div class="demo" data-demo="${esc(f.demo)}" data-repo="${esc(f.repo)}"></div>` : ''}
+    ${live ? `<div class="demo" data-demo="${esc(f.demo)}" data-repo="${esc(f.repo)}"></div>` : ''}
   </article>`;
 }
 
@@ -68,28 +51,17 @@ function render() {
       <div class="grid">${items.map(card).join('')}</div></section>`;
   }).join('');
 
-  const L = P.links;
-  const contactBtns = (primary: boolean) => [
-    L.email ? `<a class="cta ${primary ? 'primary' : ''}" href="mailto:${esc(L.email)}">Email me</a>` : '',
-    L.linkedin ? `<a class="cta" href="${esc(L.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '',
-    `<a class="cta" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>`,
-  ].join('');
-  const demoCount = D.featured.filter((f) => f.demo !== 'none' && (f.demoData || f.demo === 'agent' || f.demo === 'app')).length;
+  const demoCount = D.featured.filter(hasDemo).length;
 
   document.querySelector('#app')!.innerHTML = `
-  <nav class="top">
-    <a class="brand" href="#">&gt;_ ${esc(P.owner)}</a>
-    <div class="links">${P.sections.map((s) => `<a href="#s-${esc(s.id)}">${esc(s.title.split(' ')[0])}</a>`).join('')}
-      <a href="#all">All repos</a><a class="nav-cta" href="#contact">Contact</a></div>
-  </nav>
+  ${nav('projects')}
   <header class="hero">
     <div>
-      ${P.availability ? `<p class="avail"><span class="pulse"></span>${esc(P.availability)}</p>` : ''}
-      <p class="kicker">${esc(P.role)}</p>
-      <h1>${esc(P.name)}</h1>
-      <p class="headline">${esc(P.headline || '')}</p>
+      <p class="kicker k-ls">${esc(P.name)} · ${esc(P.role)}</p>
+      <h1>Projects</h1>
+      <p class="headline">Real infrastructure work, replayed in your browser.</p>
       <p class="tagline">${esc(P.tagline)}</p>
-      <div class="ctas"><a class="cta primary" href="#work">See the work ↓</a>${contactBtns(false)}</div>
+      <div class="ctas"><a class="cta primary" href="#work">Browse projects ↓</a>${contactButtons()}</div>
       <div class="stats">
         <div><b>${D.featured.length}</b><span>featured projects</span></div>
         <div><b>${demoCount}</b><span>live demos on this page</span></div>
@@ -105,25 +77,22 @@ function render() {
     </aside>
   </header>
   <main>
-  ${P.highlights?.length ? `<section class="pitch">
-    <h2><span class="hash">#</span> What I bring</h2>
-    <div class="highlights">${P.highlights.map((h) => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>
-    ${P.skills?.length ? `<div class="skills">${P.skills.map((g) => `<div class="sk"><h4>${esc(g.group)}</h4><div class="tags">${g.items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div>`).join('')}</div>` : ''}
-  </section>` : ''}
-    <div id="work"></div>${sections}
+    <div id="work" class="filterbar">
+      <input id="q" type="search" placeholder="grep projects…  (try: ansible, gpu, wazuh, expo)" aria-label="Filter projects" />
+      <label class="chk"><input id="liveonly" type="checkbox" /> live demos only</label>
+      <div class="jump">${P.sections.map((s) => `<a href="#s-${esc(s.id)}">${esc(s.title)}</a>`).join('')}<a href="#all">everything else</a></div>
+      <span id="qcount" class="muted small"></span>
+    </div>
+    <p id="noresults" class="muted pad" hidden>No projects match. <a href="#" id="qclear">Clear the filter</a>.</p>
+    ${sections}
     <section id="all"><h2><span class="hash">#</span> Everything else <span class="count">${D.others.length}</span></h2>
       <div class="others">${D.others.map((o) => `<a class="other" href="${esc(o.url)}" target="_blank" rel="noopener">
         <b>${esc(o.name)}</b><span>${esc(o.description || '')}</span>
         <small>${o.language ? `<i class="dot" style="background:${LANG_COLORS[o.language] || '#8b949e'}"></i>${esc(o.language)} · ` : ''}${ago(o.pushedAt)}</small></a>`).join('')}</div>
     </section>
-    <section id="contact" class="contact">
-      <h2><span class="hash">#</span> Let's talk</h2>
-      <p>${esc(P.availability ? `${P.availability}.` : '')} If your team runs infrastructure that needs automating, securing or scaling, I'd like to hear about it.</p>
-      <div class="ctas">${contactBtns(true)}</div>
-    </section>
+    ${contactSection()}
   </main>
-  <footer>Built from GitHub data on ${new Date(D.generatedAt).toLocaleString()} · rebuilds whenever a featured repo is pushed ·
-  private repos are shown as summaries only.</footer>`;
+  ${footer()}`;
 
   for (const el of document.querySelectorAll<HTMLElement>('.demo')) {
     const f = D.featured.find((x) => x.repo === el.dataset.repo)!;
@@ -178,5 +147,32 @@ async function activity() {
     || '<li class="muted">No recent public activity.</li>';
 }
 
+function filters() {
+  const q = document.querySelector<HTMLInputElement>('#q')!;
+  const live = document.querySelector<HTMLInputElement>('#liveonly')!;
+  const count = document.querySelector<HTMLElement>('#qcount')!;
+  const none = document.querySelector<HTMLElement>('#noresults')!;
+  const apply = () => {
+    const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of document.querySelectorAll<HTMLElement>('.card')) {
+      const ok = terms.every((t) => c.dataset.search!.includes(t)) && (!live.checked || c.dataset.live === '1');
+      c.hidden = !ok; if (ok) shown++;
+    }
+    for (const s of document.querySelectorAll<HTMLElement>('main section[id^="s-"]')) s.hidden = !s.querySelector('.card:not([hidden])');
+    const active = terms.length || live.checked;
+    count.textContent = active ? `${shown} of ${D.featured.length} projects` : '';
+    none.hidden = shown > 0;
+  };
+  q.addEventListener('input', apply); live.addEventListener('change', apply);
+  document.querySelector('#qclear')!.addEventListener('click', (e) => { e.preventDefault(); q.value = ''; live.checked = false; apply(); });
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; apply(); }
+  addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+}
+
 render();
+filters();
+reveal('.card, .hl, .other');
 activity();
+
