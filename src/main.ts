@@ -13,7 +13,14 @@ type Featured = {
   demoData: any; web?: { newTab?: boolean };
 };
 const D = data as unknown as Omit<typeof data, 'featured'> & { featured: Featured[] };
-const P = D.profile;
+type Profile = {
+  owner: string; name: string; role: string; tagline: string; headline?: string; availability?: string;
+  links: { github: string; linkedin?: string; email?: string };
+  highlights?: { title: string; text: string }[];
+  skills?: { group: string; items: string[] }[];
+  sections: { id: string; title: string }[];
+};
+const P = D.profile as unknown as Profile;
 
 const DEMO_LABEL: Record<string, string> = {
   ansible: 'playbook run', terraform: 'plan & apply', tree: 'repo explorer', gpu: 'health check',
@@ -61,22 +68,33 @@ function render() {
       <div class="grid">${items.map(card).join('')}</div></section>`;
   }).join('');
 
+  const L = P.links;
+  const contactBtns = (primary: boolean) => [
+    L.email ? `<a class="cta ${primary ? 'primary' : ''}" href="mailto:${esc(L.email)}">Email me</a>` : '',
+    L.linkedin ? `<a class="cta" href="${esc(L.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '',
+    `<a class="cta" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>`,
+  ].join('');
+  const demoCount = D.featured.filter((f) => f.demo !== 'none' && (f.demoData || f.demo === 'agent' || f.demo === 'app')).length;
+
   document.querySelector('#app')!.innerHTML = `
   <nav class="top">
     <a class="brand" href="#">&gt;_ ${esc(P.owner)}</a>
     <div class="links">${P.sections.map((s) => `<a href="#s-${esc(s.id)}">${esc(s.title.split(' ')[0])}</a>`).join('')}
-      <a href="#all">All repos</a><a href="${esc(P.links.github)}" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <a href="#all">All repos</a><a class="nav-cta" href="#contact">Contact</a></div>
   </nav>
   <header class="hero">
     <div>
+      ${P.availability ? `<p class="avail"><span class="pulse"></span>${esc(P.availability)}</p>` : ''}
       <p class="kicker">${esc(P.role)}</p>
       <h1>${esc(P.name)}</h1>
+      <p class="headline">${esc(P.headline || '')}</p>
       <p class="tagline">${esc(P.tagline)}</p>
+      <div class="ctas"><a class="cta primary" href="#work">See the work ↓</a>${contactBtns(false)}</div>
       <div class="stats">
-        <div><b>${D.stats.publicRepos}</b><span>public repos</span></div>
         <div><b>${D.featured.length}</b><span>featured projects</span></div>
+        <div><b>${demoCount}</b><span>live demos on this page</span></div>
         <div><b>${D.stats.featuredCommits}</b><span>commits in featured repos</span></div>
-        <div><b>${D.featured.filter((f) => f.demo !== 'none').length}</b><span>interactive demos</span></div>
+        <div><b>${D.stats.totalRepos}</b><span>repos on GitHub</span></div>
       </div>
       ${langBar(D.stats.languages as [string, number][], 'langbar big')}
       <div class="legend">${(D.stats.languages as [string, number][]).map(([l]) => `<span><i class="dot" style="background:${LANG_COLORS[l] || '#8b949e'}"></i>${esc(l)}</span>`).join('')}</div>
@@ -86,11 +104,22 @@ function render() {
       <ul id="activity"><li class="muted">loading…</li></ul>
     </aside>
   </header>
-  <main>${sections}
+  <main>
+  ${P.highlights?.length ? `<section class="pitch">
+    <h2><span class="hash">#</span> What I bring</h2>
+    <div class="highlights">${P.highlights.map((h) => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>
+    ${P.skills?.length ? `<div class="skills">${P.skills.map((g) => `<div class="sk"><h4>${esc(g.group)}</h4><div class="tags">${g.items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div>`).join('')}</div>` : ''}
+  </section>` : ''}
+    <div id="work"></div>${sections}
     <section id="all"><h2><span class="hash">#</span> Everything else <span class="count">${D.others.length}</span></h2>
       <div class="others">${D.others.map((o) => `<a class="other" href="${esc(o.url)}" target="_blank" rel="noopener">
         <b>${esc(o.name)}</b><span>${esc(o.description || '')}</span>
         <small>${o.language ? `<i class="dot" style="background:${LANG_COLORS[o.language] || '#8b949e'}"></i>${esc(o.language)} · ` : ''}${ago(o.pushedAt)}</small></a>`).join('')}</div>
+    </section>
+    <section id="contact" class="contact">
+      <h2><span class="hash">#</span> Let's talk</h2>
+      <p>${esc(P.availability ? `${P.availability}.` : '')} If your team runs infrastructure that needs automating, securing or scaling, I'd like to hear about it.</p>
+      <div class="ctas">${contactBtns(true)}</div>
     </section>
   </main>
   <footer>Built from GitHub data on ${new Date(D.generatedAt).toLocaleString()} · rebuilds whenever a featured repo is pushed ·

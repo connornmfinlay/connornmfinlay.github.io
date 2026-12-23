@@ -2,14 +2,83 @@
   "owner": "connornmfinlay",
   "name": "Connor Finlay",
   "role": "Infrastructure & DevOps engineer",
-  "tagline": "I automate Linux fleets, GPU nodes and security tooling, and build apps in between. Each project below is a live demo built from the repo itself.",
+  "availability": "Open to DevOps, platform and infrastructure roles",
+  "headline": "I build and run the infrastructure behind GPU clusters, SIEMs and edge networks, and I ship apps too.",
+  "tagline": "Bare metal to Kubernetes, Ansible to Terraform, monitoring to security. Many projects below run as live demos built from the repo itself, so you can see the work instead of just reading about it.",
   "links": {
-    "github": "https://github.com/connornmfinlay"
+    "github": "https://github.com/connornmfinlay",
+    "linkedin": "https://www.linkedin.com/in/connor-noam-matosevich-finlay-40669121b/",
+    "email": "cnm.finlay@gmail.com"
   },
+  "highlights": [
+    {
+      "title": "GPU fleets, end to end",
+      "text": "Bare metal through MAAS and Terraform, configuration through Ansible, and health checks that catch GPUs falling off the PCIe bus."
+    },
+    {
+      "title": "Security built into ops",
+      "text": "Wazuh SIEM clusters with CIS policies, SSH gateways with 2FA, automated ZAP scans and a self-hosted pentest range."
+    },
+    {
+      "title": "Products, not just pipelines",
+      "text": "Expo apps you can use on this page, including an AI assistant behind a Cloudflare Worker so the API key never ships."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Automation & IaC",
+      "items": [
+        "Ansible",
+        "Terraform",
+        "Packer",
+        "cloud-init",
+        "MAAS"
+      ]
+    },
+    {
+      "group": "Platforms",
+      "items": [
+        "Kubernetes",
+        "AWS",
+        "OpenStack",
+        "LXD",
+        "Podman",
+        "Docker"
+      ]
+    },
+    {
+      "group": "Observability & security",
+      "items": [
+        "Wazuh",
+        "CheckMK",
+        "Grafana Alloy",
+        "HAProxy",
+        "FreeIPA",
+        "OWASP ZAP"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "Go",
+        "Bash",
+        "TypeScript"
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "platform",
       "title": "Platform & automation"
+    },
+    {
+      "id": "ansible",
+      "title": "Ansible automation"
+    },
+    {
+      "id": "infra",
+      "title": "Provisioning & tooling"
     },
     {
       "id": "security",
@@ -47,13 +116,163 @@
       "showStructure": true
     },
     {
+      "repo": "gpu-fleet-ansible",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Provisions and maintains a large GPU node fleet behind a Kubernetes GPU service: bonded networking, monitoring and SIEM agents, GPU health checks and rolling updates.",
+      "tags": [
+        "Ansible",
+        "Kubernetes",
+        "GPU"
+      ]
+    },
+    {
+      "repo": "edge-gateway-ansible",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Deploys a managed edge stack: SSH gateways with PAM 2FA, HAProxy + keepalived, ACME certificates, managed file transfer, FreeIPA, ClamAV and CheckMK/Alloy monitoring across several inventories.",
+      "tags": [
+        "Ansible",
+        "HAProxy",
+        "2FA"
+      ]
+    },
+    {
+      "repo": "lxd-zfs-hosts-ansible",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Core infrastructure hosts across multiple environments: netplan, LXD, ZFS pools on local and iSCSI SAN storage, and post-deploy validation.",
+      "tags": [
+        "Ansible",
+        "LXD",
+        "ZFS"
+      ]
+    },
+    {
+      "repo": "wazuh-cluster-ansible",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Wazuh SIEM role set (manager, indexer, dashboard, filebeat, agents) with CIS benchmark SCA policies and Python health-check scripts for a running cluster.",
+      "tags": [
+        "Ansible",
+        "Wazuh",
+        "SIEM"
+      ]
+    },
+    {
+      "repo": "wazuh-openstack-ansible",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Builds a Wazuh SIEM cluster on OpenStack end-to-end: creates the VMs with openstack.cloud, generates the inventory, then deploys every tier.",
+      "tags": [
+        "Ansible",
+        "OpenStack",
+        "Wazuh"
+      ]
+    },
+    {
+      "repo": "redfish-bmc-tools",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Talks Redfish to server BMCs across a GPU fleet: pulls per-host firmware inventories and PCIe/NIC layouts, runnable from a pinned Ansible container.",
+      "tags": [
+        "Ansible",
+        "Redfish",
+        "BMC"
+      ]
+    },
+    {
+      "repo": "checkmk-ceph-onboarding",
+      "section": "ansible",
+      "demo": "ansible",
+      "blurb": "Onboards Ceph monitor, OSD and S3 gateway nodes into CheckMK through its REST API: register, discover and activate.",
+      "tags": [
+        "Ansible",
+        "Ceph",
+        "CheckMK"
+      ]
+    },
+    {
       "repo": "rpi-cluster",
-      "section": "platform",
+      "section": "ansible",
       "demo": "ansible",
       "blurb": "Day-to-day playbooks for a Raspberry Pi cluster: patching, SSH keys, users, Go toolchain and resource reporting.",
       "tags": [
         "Ansible",
         "Raspberry Pi"
+      ]
+    },
+    {
+      "repo": "maas-terraform-gpu",
+      "section": "infra",
+      "demo": "terraform",
+      "blurb": "Terraform for MAAS bare metal: GPU machines, bonded network interfaces, RAID and storage layout, with remote state.",
+      "tags": [
+        "Terraform",
+        "MAAS",
+        "Bare metal"
+      ]
+    },
+    {
+      "repo": "maas-terraform-base",
+      "section": "infra",
+      "demo": "terraform",
+      "blurb": "The base MAAS + Terraform integration the GPU variant was forked from.",
+      "tags": [
+        "Terraform",
+        "MAAS"
+      ]
+    },
+    {
+      "repo": "packer-golden-images",
+      "section": "infra",
+      "demo": "tree",
+      "blurb": "Golden Ubuntu images for OpenStack and MAAS, built with QEMU and cloud-init seeds.",
+      "tags": [
+        "Packer",
+        "cloud-init"
+      ]
+    },
+    {
+      "repo": "gpu-healthcheck",
+      "section": "infra",
+      "demo": "gpu",
+      "blurb": "Systemd-timed bash check that walks every expected GPU and NVSwitch PCIe address on multi-GPU hosts and flags devices that have fallen off the bus.",
+      "tags": [
+        "Bash",
+        "NVIDIA",
+        "systemd"
+      ]
+    },
+    {
+      "repo": "checkmk-tree-cli",
+      "section": "infra",
+      "demo": "tree",
+      "blurb": "Small Go CLI that pulls the full folder and host tree from the CheckMK REST API, to feed host inventory into Grafana Alloy target discovery.",
+      "tags": [
+        "Go",
+        "CheckMK",
+        "Grafana Alloy"
+      ]
+    },
+    {
+      "repo": "edge-gateway-lab",
+      "section": "infra",
+      "demo": "tree",
+      "blurb": "Docker Compose replica of an edge topology (gateway, HAProxy, DNS, MFT, monitoring) on isolated networks for local testing.",
+      "tags": [
+        "Docker Compose",
+        "Networking"
+      ]
+    },
+    {
+      "repo": "zap-scan-wrapper",
+      "section": "security",
+      "demo": "zap",
+      "blurb": "Wrapper around OWASP ZAP's headless quick scan that spiders a service, logs the run and emails the report.",
+      "tags": [
+        "OWASP ZAP",
+        "Bash"
       ]
     },
     {
@@ -140,6 +359,18 @@
       "tags": [
         "Expo",
         "React Native"
+      ]
+    },
+    {
+      "repo": "judaism-ai-videos",
+      "section": "apps",
+      "demo": "none",
+      "private": true,
+      "blurb": "Python pipeline that turns plain YAML story scripts into narrated MP4s with captions, on-screen Hebrew verses, cited commentary scenes and AI-generated illustrations. Every image is cached, so each one is only paid for once.",
+      "tags": [
+        "Python",
+        "ffmpeg",
+        "Generative AI"
       ]
     }
   ]

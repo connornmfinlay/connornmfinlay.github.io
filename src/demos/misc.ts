@@ -41,7 +41,7 @@ export function mountGpu(root: HTMLElement, data: GpuData) {
     <div class="demo-bar"><button class="btn run">▶ systemctl start gpu-healthcheck</button>
       <span class="muted small">Click a device to break it: once for missing, twice for a bus error (<code>ff:ff</code>).</span></div>
     <div class="term" aria-live="polite"><div class="ln dim"># gpu-healthcheck.timer: next run in 4min 12s</div></div>
-    <p class="demo-note">The PCIe addresses come from <code>gpu-healthcheck.sh</code>. The fault injection is simulated.</p>`;
+    <p class="demo-note">The PCIe addresses come from <code>gpu-healthcheck.sh</code> in the repo. The fault injection is simulated.</p>`;
   const paint = () => root.querySelectorAll<HTMLElement>('.gpu').forEach((b) => { b.dataset.s = state[b.dataset.a!]; });
   root.querySelectorAll<HTMLElement>('.gpu').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.a!; state[a] = state[a] === 'ok' ? 'missing' : state[a] === 'missing' ? 'ffff' : 'ok'; paint();

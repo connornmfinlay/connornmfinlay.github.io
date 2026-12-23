@@ -49,6 +49,8 @@ async function gh(path, { raw = false } = {}) {
 const tryGh = (p, o) => gh(p, o).catch(() => null);
 const maskIps = (s) => String(s).replace(/\b\d{1,3}(\.\d{1,3}){3}(\/\d+)?\b/g, 'x.x.x.x');
 
+// Vendor and public-service domains that say nothing about where the code was used.
+const PUBLIC_DOMAIN = /(^|\.)(example\.(org|com)|nvidia\.com|github\.com|githubusercontent\.com|gitlab\.com|kubernetes\.io|k8s\.io|docker\.(io|com)|quay\.io|ghcr\.io|ubuntu\.com|canonical\.com|maas\.io|redhat\.com|fedoraproject\.org|centos\.org|debian\.org|wazuh\.com|elastic\.co|opensearch\.org|letsencrypt\.org|python\.org|pypi\.org|openstack\.org|hashicorp\.com|terraform\.io|grafana\.com|checkmk\.com|haproxy\.(org|com)|clamav\.net|freeipa\.org|ceph\.(io|com)|hpe\.com|dmtf\.org|owasp\.org|zaproxy\.org|golang\.org|go\.dev|npmjs\.(com|org)|cloudflare\.com|google\.com|microsoft\.com|apache\.org|nginx\.(org|com)|podman\.io|ansible\.com)$/i;
 /** Automatic scrub for every string taken from a private repo. */
 function autoScrub(str) {
   return maskIps(str)
@@ -56,7 +58,9 @@ function autoScrub(str) {
     .replace(/\{\{[\s\S]*?\}\}/g, '{{ … }}').replace(/\{%[\s\S]*?%\}/g, '{% … %}')                                      // Jinja expressions
     .replace(/(^|[\s"'(=])\/(home|mnt|srv|opt|media|data|root|Users)\/[^\s"')]*/g, '$1<path>') // paths
     .replace(/\b[a-z0-9-]+\.(ts\.net|local|lan|home|internal|duckdns\.org)\b/gi, '<host>')     // LAN/tailnet names
-    .replace(/:\d{2,5}\b/g, ':<port>');
+    .replace(/:\d{2,5}\b/g, ':<port>')
+    .replace(/\b(https?:\/\/)?([a-z0-9-]+\.)+(com|org|net|io|uk|edu|gov|eu|dev|info|biz|me|co)\b(\/[^\s"')]*)?/gi,
+      (m) => (PUBLIC_DOMAIN.test(m.replace(/^https?:\/\//, '').split('/')[0]) ? m : 'example.org'));                     // domains and URLs
 }
 
 /** Applies autoScrub plus the repo's private rules to every string (and object key) in a value. */
