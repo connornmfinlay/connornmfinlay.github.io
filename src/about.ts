@@ -18,7 +18,7 @@ document.querySelector('#app')!.innerHTML = `
   ${nav('about')}
   <main class="about">
     <header class="about-hero">
-      <p class="kicker k-cat">${esc(P.role)}</p>
+      <p class="kicker">About</p>
       <h1>Hi, I'm ${esc(first)}.</h1>
       <p class="headline">${esc(P.headline || '')}</p>
       ${P.availability ? `<p class="avail"><span class="pulse"></span>${esc(P.availability)}</p>` : ''}
@@ -27,7 +27,7 @@ document.querySelector('#app')!.innerHTML = `
 
     <div class="about-grid">
       <article class="prose">
-        <h2><span class="hash">#</span> What I do</h2>
+        <h2>What I do</h2>
         <p>I'm an infrastructure and DevOps engineer. Most of my work is automating the layer everything else runs on:
           ${p('gpu-fleet-ansible', 'GPU node fleets')} behind a Kubernetes GPU service,
           ${p('maas-terraform-gpu', 'bare metal provisioned with MAAS and Terraform')},
@@ -42,16 +42,16 @@ document.querySelector('#app')!.innerHTML = `
           ${p('judaism-ai-videos', 'a Python pipeline')} that renders narrated videos with AI illustrations.
           On the platform side I'm building ${p('devops-agent-platform', 'an LLM ops agent')} that triages alerts and proposes the fix as a pull request.</p>
 
-        <h2><span class="hash">#</span> How I work</h2>
-        <div class="principles">${PRINCIPLES.map(([id, t, d]) => `<div class="pr"><code>--${id}</code><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+        <h2>How I work</h2>
+        <div class="principles">${PRINCIPLES.map(([id, t, d]) => `<div class="pr" data-id="${id}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 
-        <h2><span class="hash">#</span> Education</h2>
+        <h2>Education</h2>
         <div class="edu">
           <h3>Undergraduate degree in cyber security</h3>
           <p>My dissertation was ${p('performance-review-ai', 'red-teaming large language models')} with garak and scoring the results across controlled experiment clusters.</p>
         </div>
 
-        <h2><span class="hash">#</span> Off the clock</h2>
+        <h2>Off the clock</h2>
         <ul class="offclock">
           <li><b>Homelab</b>: a Fedora server on Podman that ${p('homelab', 'deploys itself from one command')}: media, music streaming, photo backup and a git mirror of every repo.</li>
           <li><b>Raspberry Pi cluster</b>: ${p('rpi-cluster', 'patched and managed with Ansible')}, like everything else.</li>
@@ -61,15 +61,15 @@ document.querySelector('#app')!.innerHTML = `
 
       <aside class="side">
         <div class="card-term">
-          <div class="term-title"><span class="tdots"><i></i><i></i><i></i></span><span>whoami</span><span></span></div>
+          <h2 class="ct-head">At a glance</h2>
           <dl>
-            <dt>name</dt><dd>${esc(P.name)}</dd>
-            <dt>role</dt><dd>${esc(P.role)}</dd>
-            <dt>status</dt><dd class="ok">${esc(P.availability || 'busy building')}</dd>
-            <dt>repos</dt><dd>${D.stats.totalRepos}</dd>
-            <dt>featured</dt><dd>${D.featured.length} projects · ${live} live demos</dd>
-            <dt>commits</dt><dd>${D.stats.featuredCommits} in featured repos</dd>
-            <dt>editor</dt><dd>neovim</dd>
+            <dt>Name</dt><dd>${esc(P.name)}</dd>
+            <dt>Role</dt><dd>${esc(P.role)}</dd>
+            <dt>Status</dt><dd class="ok">${esc(P.availability || 'Not currently looking')}</dd>
+            <dt>Repositories</dt><dd>${D.stats.totalRepos}</dd>
+            <dt>Featured</dt><dd>${D.featured.length} projects · ${live} live demos</dd>
+            <dt>Commits</dt><dd>${D.stats.featuredCommits} in featured repos</dd>
+            <dt>Editor</dt><dd>Neovim</dd>
           </dl>
         </div>
         ${(P.skills || []).map((g) => `<div class="sk"><h4>${esc(g.group)}</h4><div class="tags">${g.items.map((i) => `<a href="${url('projects', `?q=${encodeURIComponent(i)}#work`)}">${esc(i)}</a>`).join('')}</div></div>`).join('')}
@@ -77,7 +77,7 @@ document.querySelector('#app')!.innerHTML = `
     </div>
 
     ${P.highlights?.length ? `<section class="pitch">
-      <h2><span class="hash">#</span> What I bring</h2>
+      <h2>What I bring</h2>
       <div class="highlights">${P.highlights.map((h) => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>
     </section>` : ''}
 

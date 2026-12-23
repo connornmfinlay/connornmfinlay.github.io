@@ -47,7 +47,7 @@ function render() {
   const sections = P.sections.map((s) => {
     const items = D.featured.filter((f) => f.section === s.id);
     if (!items.length) return '';
-    return `<section id="s-${esc(s.id)}"><h2><span class="hash">#</span> ${esc(s.title)} <span class="count">${items.length}</span></h2>
+    return `<section id="s-${esc(s.id)}"><h2>${esc(s.title)} <span class="count">${items.length}</span></h2>
       <div class="grid">${items.map(card).join('')}</div></section>`;
   }).join('');
 
@@ -57,7 +57,7 @@ function render() {
   ${nav('projects')}
   <header class="hero">
     <div>
-      <p class="kicker k-ls">${esc(P.name)} · ${esc(P.role)}</p>
+      <p class="kicker">Portfolio</p>
       <h1>Projects</h1>
       <p class="headline">Real infrastructure work, replayed in your browser.</p>
       <p class="tagline">${esc(P.tagline)}</p>
@@ -78,14 +78,14 @@ function render() {
   </header>
   <main>
     <div id="work" class="filterbar">
-      <input id="q" type="search" placeholder="grep projects…  (try: ansible, gpu, wazuh, expo)" aria-label="Filter projects" />
-      <label class="chk"><input id="liveonly" type="checkbox" /> live demos only</label>
-      <div class="jump">${P.sections.map((s) => `<a href="#s-${esc(s.id)}">${esc(s.title)}</a>`).join('')}<a href="#all">everything else</a></div>
+      <input id="q" type="search" placeholder="Search projects, e.g. Ansible, GPU, Wazuh, Expo" aria-label="Filter projects" />
+      <label class="chk"><input id="liveonly" type="checkbox" /> Live demos only</label>
+      <div class="jump">${P.sections.map((s) => `<a href="#s-${esc(s.id)}">${esc(s.title)}</a>`).join('')}<a href="#all">Other repos</a></div>
       <span id="qcount" class="muted small"></span>
     </div>
     <p id="noresults" class="muted pad" hidden>No projects match. <a href="#" id="qclear">Clear the filter</a>.</p>
     ${sections}
-    <section id="all"><h2><span class="hash">#</span> Everything else <span class="count">${D.others.length}</span></h2>
+    <section id="all"><h2>Other public repos <span class="count">${D.others.length}</span></h2>
       <div class="others">${D.others.map((o) => `<a class="other" href="${esc(o.url)}" target="_blank" rel="noopener">
         <b>${esc(o.name)}</b><span>${esc(o.description || '')}</span>
         <small>${o.language ? `<i class="dot" style="background:${LANG_COLORS[o.language] || '#8b949e'}"></i>${esc(o.language)} · ` : ''}${ago(o.pushedAt)}</small></a>`).join('')}</div>

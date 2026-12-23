@@ -35,18 +35,18 @@ export function nav(active: 'home' | 'projects' | 'about') {
   const item = (id: typeof active, label: string, href: string) =>
     `<a href="${href}" ${id === active ? 'class="on" aria-current="page"' : ''}>${label}</a>`;
   return `<nav class="top">
-    <a class="brand" href="${url('')}"><span class="brand-prompt">${esc(P.owner)}@portfolio</span><span class="dim">:~$</span><span class="caret"></span></a>
+    <a class="brand" href="${url('')}">${esc(P.name)}<small>${esc(P.role)}</small></a>
     <div class="links">
-      ${item('home', 'home', url(''))}${item('projects', 'projects', url('projects'))}${item('about', 'about', url('about'))}
-      <a href="${esc(P.links.github)}" target="_blank" rel="noopener">github ↗</a>
-      <a class="nav-cta" href="${url('about', '#contact')}">contact</a>
+      ${item('home', 'Home', url(''))}${item('projects', 'Projects', url('projects'))}${item('about', 'About', url('about'))}
+      <a href="${esc(P.links.github)}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-cta" href="${url('about', '#contact')}">Contact</a>
     </div>
   </nav>`;
 }
 
 export function contactSection() {
   return `<section id="contact" class="contact">
-    <h2><span class="hash">#</span> Let's talk</h2>
+    <h2>Let's talk</h2>
     <p>${esc(P.availability ? `${P.availability}.` : '')} If your team runs infrastructure that needs automating, securing or scaling, I'd like to hear about it.</p>
     <div class="ctas">${contactButtons(true)}</div>
   </section>`;
