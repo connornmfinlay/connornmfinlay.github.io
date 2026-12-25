@@ -68,5 +68,10 @@ export function reveal(selector: string) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -40px 0px' });
-  els.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+  els.forEach((el) => {
+    // Siblings cascade in one after another.
+    const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+    el.style.transitionDelay = `${Math.min(i, 6) * 90}ms`;
+    el.classList.add('reveal'); io.observe(el);
+  });
 }

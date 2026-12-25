@@ -2,6 +2,7 @@ import './style.css';
 import './home.css';
 import { contactButtons, contactSection, D, type Featured, footer, hasDemo, nav, P, reveal, url } from './shared';
 import { esc } from './util';
+import { mountStory, neofetchStory, parallax } from './scrolly';
 
 // Old links pointed at /#<repo> or /#s-<section> when the projects lived on the home page.
 {
@@ -23,7 +24,7 @@ document.querySelector('#app')!.innerHTML = `
   ${nav('home')}
   <main class="home-main">
     <section class="home-hero">
-      <div class="home-intro">
+      <div class="home-intro" data-speed="0.22" data-fade>
         ${P.availability ? `<p class="avail"><span class="pulse"></span>${esc(P.availability)}</p>` : ''}
         <p class="kicker">${esc(P.role)}</p>
         <h1>${esc(P.name)}</h1>
@@ -31,7 +32,7 @@ document.querySelector('#app')!.innerHTML = `
         <p class="home-sub">Bare metal to Kubernetes, Ansible to Terraform, monitoring to security. Much of the work runs as live demos built from the repos themselves, so you can see it instead of just reading about it.</p>
         <div class="ctas"><a class="cta primary" href="${url('projects')}">View projects</a><a class="cta" href="${url('about')}">About me</a>${contactButtons(false, false)}</div>
       </div>
-      <aside class="glance" aria-label="At a glance">
+      <aside class="glance" aria-label="At a glance" data-speed="0.1" data-fade>
         <h2>At a glance</h2>
         <div class="glance-stats">
           <div><b>${D.featured.length}</b><span>featured projects</span></div>
@@ -45,6 +46,8 @@ document.querySelector('#app')!.innerHTML = `
         </dl>
       </aside>
     </section>
+
+    ${neofetchStory()}
 
     ${P.highlights?.length ? `<section class="pitch">
       <h2>What I bring</h2>
@@ -71,4 +74,6 @@ document.querySelector('#app')!.innerHTML = `
   </main>
   ${footer()}`;
 
-reveal('.hl, .work, .sk');
+reveal('.hl, .work, .sk, .sec-head, .pitch > h2, .home-skills > h2');
+mountStory();
+parallax();
