@@ -107,7 +107,7 @@ function render() {
         case 'zap': return mountZap(el, f.demoData as ZapData);
         case 'agentwatch': return mountAgentwatch(el, f.repo);
         case 'agent': return mountAgent(el);
-        case 'game': return mountGame(el, f.repo, f.play!, f.site, f.poster);
+        case 'game': return mountGame(el, f);
         case 'app': return mountApp(el, f.repo, Boolean(f.web?.newTab));
       }
     };

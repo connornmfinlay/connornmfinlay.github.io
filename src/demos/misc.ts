@@ -1,3 +1,4 @@
+import type { Featured } from '../shared';
 import { esc, sleep, Term } from '../util';
 
 /* ---------------- file tree ---------------- */
@@ -189,10 +190,15 @@ export function mountApp(root: HTMLElement, repo: string, newTab = false) {
 }
 
 /** A web game hosted by its own repo, played inside a phone frame. It only loads when started. */
-export function mountGame(root: HTMLElement, repo: string, play: string, site?: string, poster?: string) {
+export function mountGame(root: HTMLElement, { repo, play, site, poster, board }: Featured) {
+  const links = [
+    `<a href="${esc(play)}" target="_blank" rel="noopener">Play full screen</a>`,
+    site ? `<a href="${esc(site)}">Website</a>` : '',
+    board ? `<a href="${esc(board)}" target="_blank" rel="noopener">Project board</a>` : '',
+  ].filter(Boolean).join(' · ');
   root.innerHTML = `
     <div class="phone"><div class="screen"${poster ? ` style="background:url('${esc(poster)}') center / cover"` : ''}><button class="btn launch">▶ Play</button></div></div>
-    <p class="demo-note"><a href="${esc(play)}" target="_blank" rel="noopener">Play full screen</a>${site ? ` or <a href="${esc(site)}">visit its website</a>` : ''}.</p>`;
+    <p class="demo-note">${links}</p>`;
   root.querySelector<HTMLButtonElement>('.launch')!.onclick = () => {
     root.querySelector('.screen')!.innerHTML = `<iframe src="${esc(play)}" title="${esc(repo)}" allow="fullscreen; autoplay; screen-wake-lock"></iframe>`;
   };

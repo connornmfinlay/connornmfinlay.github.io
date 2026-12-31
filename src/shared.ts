@@ -6,7 +6,7 @@ export type Featured = {
   language: string | null; pushedAt: string; url: string | null; stars: number | null;
   languages: Record<string, number> | null; commitCount: number | null;
   commits: { sha: string; message: string; date: string; url: string }[];
-  demoData: any; web?: { newTab?: boolean }; play?: string; site?: string; poster?: string;
+  demoData: any; web?: { newTab?: boolean }; play?: string; site?: string; poster?: string; board?: string;
 };
 export type Profile = {
   owner: string; name: string; role: string; tagline: string; headline?: string; availability?: string;
