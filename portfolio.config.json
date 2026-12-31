@@ -266,6 +266,17 @@
       ]
     },
     {
+      "repo": "agentwatch",
+      "section": "security",
+      "demo": "tree",
+      "blurb": "Monitor and guardrail for AI coding agents. Hooks into Claude Code and Codex to log every tool call, check it before it runs, and block, ask or pause when an agent does something risky. Includes a local dashboard and a scanner for past sessions.",
+      "tags": [
+        "Python",
+        "AI agents",
+        "Security"
+      ]
+    },
+    {
       "repo": "zap-scan-wrapper",
       "section": "security",
       "demo": "zap",
