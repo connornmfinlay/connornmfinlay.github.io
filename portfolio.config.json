@@ -6,6 +6,7 @@
   "headline": "I build and run the infrastructure behind GPU clusters, SIEMs and edge networks, and I ship apps too.",
   "tagline": "Bare metal to Kubernetes, Ansible to Terraform, monitoring to security. Many projects below run as live demos built from the repo itself, so you can see the work instead of just reading about it.",
   "links": {
+    "cv": "https://connornmfinlay.github.io/cv/",
     "github": "https://github.com/connornmfinlay",
     "linkedin": "https://www.linkedin.com/in/connor-noam-matosevich-finlay-40669121b/",
     "email": "cnm.finlay@gmail.com"
@@ -100,6 +101,17 @@
         "AWS",
         "GitOps",
         "LLM agents"
+      ]
+    },
+    {
+      "repo": "cv",
+      "section": "platform",
+      "demo": "tree",
+      "blurb": "My CV as code. One YAML file becomes a web page and a PDF. GitHub Actions checks every pull request for length, readable text and private details, then deploys on merge and tests every link.",
+      "tags": [
+        "GitHub Actions",
+        "CI/CD",
+        "Python"
       ]
     },
     {
