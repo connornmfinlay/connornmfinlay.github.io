@@ -332,6 +332,21 @@
       ]
     },
     {
+      "repo": "low-battery",
+      "section": "apps",
+      "demo": "game",
+      "play": "https://connornmfinlay.github.io/low-battery/play/",
+      "site": "https://connornmfinlay.github.io/low-battery/",
+      "poster": "https://connornmfinlay.github.io/low-battery/media/sunset.jpg",
+      "blurb": "3D electric scooter game for phones. Ride a seafront through traffic, sunset, night and rain, and find the next battery before yours runs out. Installs to the home screen and works offline. GitHub Actions plays each build in a real browser before publishing it.",
+      "tags": [
+        "three.js",
+        "WebGL",
+        "TypeScript",
+        "Offline"
+      ]
+    },
+    {
       "repo": "daily-keruv",
       "section": "apps",
       "demo": "app",
