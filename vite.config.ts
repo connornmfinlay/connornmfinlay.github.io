@@ -29,6 +29,7 @@ export default defineConfig({
         home: resolve(__dirname, 'index.html'),
         projects: resolve(__dirname, 'projects/index.html'),
         about: resolve(__dirname, 'about/index.html'),
+        agentwatch: resolve(__dirname, 'agentwatch/index.html'),
       },
     },
   },
