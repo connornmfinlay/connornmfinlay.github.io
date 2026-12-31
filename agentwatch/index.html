@@ -78,7 +78,7 @@
 
     <section id="install">
       <h2>Install</h2>
-      <p class="aw-sub">You need Linux and Python 3.12 or newer. There is nothing else to install.</p>
+      <p class="aw-sub">You need Linux and Python 3.12 or newer. There is nothing else to install. It is free to use under the MIT licence.</p>
       <div class="aw-install">
         <pre id="cmds"><code>git clone https://github.com/connornmfinlay/agentwatch
 cd agentwatch
@@ -94,7 +94,7 @@ bin/agentwatch gui</code></pre>
     <section>
       <h2>What it can't do</h2>
       <ul class="aw-limits">
-        <li><b>It is a guardrail, not a sandbox.</b> It reads commands. It can't see inside a script the agent writes and then runs, or a command hidden by encoding.</li>
+        <li><b>It is a guardrail, not a sandbox.</b> It reads commands. It can't see inside a script the agent writes and then runs.</li>
         <li><b>Agents run as you.</b> A determined one could get round it. For hard limits, use a container or a separate user as well.</li>
         <li><b>If agentwatch itself fails, the call goes ahead,</b> so a bug can't lock up your agents. <code>doctor</code> tells you when that happens.</li>
       </ul>
