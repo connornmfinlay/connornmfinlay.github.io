@@ -18,6 +18,7 @@ Shared nav, footer and contact buttons live in `src/shared.ts`. Old `/#<repo>` l
 | Plan & apply | Terraform repos | Real `resource` blocks and attributes parsed from the `.tf` files, shown as a simulated `terraform plan` / `apply` |
 | Live app | Expo apps | Built for the web with `expo export` and embedded in a phone frame |
 | Incident walkthrough | devops-agent-platform | Illustrative alert → agent → PR → GitOps flow |
+| agentwatch app | agentwatch | The repo's own static demo page (`docs/demo`), copied at build time and shown in a sandboxed frame |
 | Repo explorer | other public repos | Live file tree, linked to GitHub |
 
 The hero's activity feed is fetched in the browser from GitHub's public events API.

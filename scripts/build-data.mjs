@@ -323,6 +323,15 @@ async function zapDemo(repo) {
   return { type: 'zap', flags };
 }
 
+/** The repo ships its own static demo page (made-up data). Copy it next to the app demos. */
+async function agentwatchDemo(repo) {
+  const page = await fileText(repo, 'docs/demo/index.html');
+  if (!page) return null;
+  mkdirSync(join(ROOT, 'public/demos', repo), { recursive: true });
+  writeFileSync(join(ROOT, 'public/demos', repo, 'index.html'), page);
+  return { type: 'agentwatch' };
+}
+
 /** Lists every string a private repo's demo will publish, for a human to read before deploying. */
 function writeReview(repo, demo) {
   const strings = new Set();
@@ -387,13 +396,14 @@ for (const entry of config.featured) {
     console.warn(`! ${entry.repo}: showStructure is set but no sanitize rules are loaded; showing blurb only`);
   }
   const mayReadStructure = !isPrivate || (entry.showStructure === true && Boolean(repoRules));
-  if (mayReadStructure && ['ansible', 'terraform', 'tree', 'gpu', 'zap'].includes(entry.demo)) {
+  if (mayReadStructure && ['ansible', 'terraform', 'tree', 'gpu', 'zap', 'agentwatch'].includes(entry.demo)) {
     const tree = ((await tryGh(`repos/${OWNER}/${r.name}/git/trees/${r.default_branch}?recursive=1`))?.tree) || [];
     if (entry.demo === 'ansible') out.demoData = await ansibleDemo(r.name, tree);
     if (entry.demo === 'terraform') out.demoData = await terraformDemo(r.name, tree);
     if (entry.demo === 'tree') out.demoData = treeDemo(tree);
     if (entry.demo === 'gpu') out.demoData = await gpuDemo(r.name);
     if (entry.demo === 'zap') out.demoData = await zapDemo(r.name);
+    if (entry.demo === 'agentwatch' && !isPrivate) out.demoData = await agentwatchDemo(r.name);
     if (isPrivate && out.demoData?.inventories) {
       // Private repos: keep the group shape, but not real host names.
       for (const inv of out.demoData.inventories) for (const [gname, grp] of Object.entries(inv.groups)) grp.hosts = grp.hosts.map((_, i) => `${gname}-${String(i + 1).padStart(2, '0')}`);

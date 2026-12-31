@@ -3,11 +3,12 @@ import { contactButtons, contactSection, D, type Featured, footer, hasDemo, nav,
 import { ago, esc, LANG_COLORS } from './util';
 import { mountAnsible, type AnsibleData } from './demos/ansible';
 import { mountTerraform, type TerraformData } from './demos/terraform';
+import { mountAgentwatch } from './demos/agentwatch';
 import { mountAgent, mountApp, mountGpu, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
 
 const DEMO_LABEL: Record<string, string> = {
   ansible: 'playbook run', terraform: 'plan & apply', tree: 'repo explorer', gpu: 'health check',
-  zap: 'security scan', agent: 'incident walkthrough', app: 'live app',
+  zap: 'security scan', agent: 'incident walkthrough', agentwatch: 'live demo', app: 'live app',
 };
 
 function langBar(langs: [string, number][], cls = 'langbar') {
@@ -20,7 +21,7 @@ function card(f: Featured) {
   const live = hasDemo(f);
   const wide = live && f.demo !== 'app';
   return `
-  <article data-search="${esc([f.repo, f.blurb, ...f.tags, f.language || ''].join(' ').toLowerCase())}" data-live="${live ? 1 : 0}" class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform'].includes(f.demo) && f.demoData ? 'stack' : ''} ${f.demo === 'app' ? 'app-card' : ''}" id="${esc(f.repo)}">
+  <article data-search="${esc([f.repo, f.blurb, ...f.tags, f.language || ''].join(' ').toLowerCase())}" data-live="${live ? 1 : 0}" class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform', 'agentwatch'].includes(f.demo) && f.demoData ? 'stack' : ''} ${f.demo === 'app' ? 'app-card' : ''}" id="${esc(f.repo)}">
     <div class="info">
       <header>
         <h3>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.repo)}</a>` : esc(f.repo)}</h3>
@@ -103,6 +104,7 @@ function render() {
         case 'tree': return mountTree(el, f.demoData as TreeData, f.repo, f.url);
         case 'gpu': return mountGpu(el, f.demoData as GpuData);
         case 'zap': return mountZap(el, f.demoData as ZapData);
+        case 'agentwatch': return mountAgentwatch(el, f.repo);
         case 'agent': return mountAgent(el);
         case 'app': return mountApp(el, f.repo, Boolean(f.web?.newTab));
       }
