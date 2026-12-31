@@ -187,3 +187,13 @@ export function mountApp(root: HTMLElement, repo: string, newTab = false) {
     screen.innerHTML = `<iframe src="${src}" title="${esc(repo)} live demo" allow="geolocation"></iframe>`;
   };
 }
+
+/** A web game hosted by its own repo, played inside a phone frame. It only loads when started. */
+export function mountGame(root: HTMLElement, repo: string, play: string, site?: string, poster?: string) {
+  root.innerHTML = `
+    <div class="phone"><div class="screen"${poster ? ` style="background:url('${esc(poster)}') center / cover"` : ''}><button class="btn launch">▶ Play</button></div></div>
+    <p class="demo-note"><a href="${esc(play)}" target="_blank" rel="noopener">Play full screen</a>${site ? ` or <a href="${esc(site)}">visit its website</a>` : ''}.</p>`;
+  root.querySelector<HTMLButtonElement>('.launch')!.onclick = () => {
+    root.querySelector('.screen')!.innerHTML = `<iframe src="${esc(play)}" title="${esc(repo)}" allow="fullscreen; autoplay; screen-wake-lock"></iframe>`;
+  };
+}

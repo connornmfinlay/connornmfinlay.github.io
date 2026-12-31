@@ -6,7 +6,7 @@ export type Featured = {
   language: string | null; pushedAt: string; url: string | null; stars: number | null;
   languages: Record<string, number> | null; commitCount: number | null;
   commits: { sha: string; message: string; date: string; url: string }[];
-  demoData: any; web?: { newTab?: boolean };
+  demoData: any; web?: { newTab?: boolean }; play?: string; site?: string; poster?: string;
 };
 export type Profile = {
   owner: string; name: string; role: string; tagline: string; headline?: string; availability?: string;
@@ -20,7 +20,7 @@ export const P = D.profile;
 export const BASE = import.meta.env.BASE_URL;
 export const url = (page: '' | 'projects' | 'about', hash = '') => `${BASE}${page ? `${page}/` : ''}${hash}`;
 
-export const hasDemo = (f: Featured) => f.demo !== 'none' && Boolean(f.demoData || f.demo === 'agent' || f.demo === 'app');
+export const hasDemo = (f: Featured) => f.demo !== 'none' && Boolean(f.demoData || f.demo === 'agent' || f.demo === 'app' || (f.demo === 'game' && f.play));
 
 export function contactButtons(primary = false, github = true) {
   const L = P.links;

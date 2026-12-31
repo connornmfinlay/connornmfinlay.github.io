@@ -4,11 +4,11 @@ import { ago, esc, LANG_COLORS } from './util';
 import { mountAnsible, type AnsibleData } from './demos/ansible';
 import { mountTerraform, type TerraformData } from './demos/terraform';
 import { mountAgentwatch } from './demos/agentwatch';
-import { mountAgent, mountApp, mountGpu, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
+import { mountAgent, mountApp, mountGame, mountGpu, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
 
 const DEMO_LABEL: Record<string, string> = {
   ansible: 'playbook run', terraform: 'plan & apply', tree: 'repo explorer', gpu: 'health check',
-  zap: 'security scan', agent: 'incident walkthrough', agentwatch: 'live demo', app: 'live app',
+  zap: 'security scan', agent: 'incident walkthrough', agentwatch: 'live demo', app: 'live app', game: 'playable',
 };
 
 function langBar(langs: [string, number][], cls = 'langbar') {
@@ -19,9 +19,10 @@ function langBar(langs: [string, number][], cls = 'langbar') {
 function card(f: Featured) {
   const langs = Object.entries(f.languages || {}) as [string, number][];
   const live = hasDemo(f);
-  const wide = live && f.demo !== 'app';
+  const phone = f.demo === 'app' || f.demo === 'game';
+  const wide = live && !phone;
   return `
-  <article data-search="${esc([f.repo, f.blurb, ...f.tags, f.language || ''].join(' ').toLowerCase())}" data-live="${live ? 1 : 0}" class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform', 'agentwatch'].includes(f.demo) && f.demoData ? 'stack' : ''} ${f.demo === 'app' ? 'app-card' : ''}" id="${esc(f.repo)}">
+  <article data-search="${esc([f.repo, f.blurb, ...f.tags, f.language || ''].join(' ').toLowerCase())}" data-live="${live ? 1 : 0}" class="card ${wide ? 'wide' : ''} ${['ansible', 'terraform', 'agentwatch'].includes(f.demo) && f.demoData ? 'stack' : ''} ${phone ? 'app-card' : ''}" id="${esc(f.repo)}">
     <div class="info">
       <header>
         <h3>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.repo)}</a>` : esc(f.repo)}</h3>
@@ -32,7 +33,7 @@ function card(f: Featured) {
       <div class="tags">${f.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
       <div class="meta">
         ${f.language ? `<span><i class="dot" style="background:${LANG_COLORS[f.language] || '#8b949e'}"></i>${esc(f.language)}</span>` : ''}
-        ${f.commitCount ? `<span>${f.commitCount} commits</span>` : ''}
+        ${f.commitCount ? `<span>${f.commitCount} commit${f.commitCount === 1 ? '' : 's'}</span>` : ''}
         ${f.stars ? `<span>★ ${f.stars}</span>` : ''}
         <span title="${esc(f.pushedAt)}" data-ago="${esc(f.pushedAt)}">pushed ${ago(f.pushedAt)}</span>
       </div>
@@ -106,6 +107,7 @@ function render() {
         case 'zap': return mountZap(el, f.demoData as ZapData);
         case 'agentwatch': return mountAgentwatch(el, f.repo);
         case 'agent': return mountAgent(el);
+        case 'game': return mountGame(el, f.repo, f.play!, f.site, f.poster);
         case 'app': return mountApp(el, f.repo, Boolean(f.web?.newTab));
       }
     };
