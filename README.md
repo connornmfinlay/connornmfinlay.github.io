@@ -1,5 +1,7 @@
 # portfolio
 
+[![Deploy](https://github.com/connornmfinlay/connornmfinlay.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/connornmfinlay/connornmfinlay.github.io/actions/workflows/deploy.yml) · [Visit the site](https://connornmfinlay.github.io/)
+
 A portfolio site where each featured project is a live demo built from its GitHub repo.
 
 ## Pages
@@ -64,3 +66,8 @@ npm run build      # static site -> dist/
    nightly, and on `repository_dispatch`.
 4. Optional, to rebuild on every push to a featured repo: copy `ci-templates/notify-portfolio.yml` into that repo
    and give it a `PORTFOLIO_DISPATCH_TOKEN` secret (a PAT with *Contents: write* on the portfolio repo only).
+
+## Related projects
+
+- [cv](https://github.com/connornmfinlay/cv): my CV, built and deployed the same way
+- [agentwatch](https://github.com/connornmfinlay/agentwatch): monitoring and guardrails for AI coding agents

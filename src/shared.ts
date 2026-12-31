@@ -10,7 +10,7 @@ export type Featured = {
 };
 export type Profile = {
   owner: string; name: string; role: string; tagline: string; headline?: string; availability?: string;
-  links: { github: string; linkedin?: string; email?: string };
+  links: { github: string; cv?: string; linkedin?: string; email?: string };
   highlights?: { title: string; text: string }[];
   skills?: { group: string; items: string[] }[];
   sections: { id: string; title: string }[];
@@ -26,6 +26,7 @@ export function contactButtons(primary = false, github = true) {
   const L = P.links;
   return [
     L.email ? `<a class="cta ${primary ? 'primary' : ''}" href="mailto:${esc(L.email)}">Email me</a>` : '',
+    L.cv ? `<a class="cta" href="${esc(L.cv)}">CV</a>` : '',
     L.linkedin ? `<a class="cta" href="${esc(L.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '',
     github ? `<a class="cta" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : '',
   ].join('');
@@ -38,6 +39,7 @@ export function nav(active: 'home' | 'projects' | 'about') {
     <a class="brand" href="${url('')}">${esc(P.name)}<small>${esc(P.role)}</small></a>
     <div class="links">
       ${item('home', 'Home', url(''))}${item('projects', 'Projects', url('projects'))}${item('about', 'About', url('about'))}
+      ${P.links.cv ? `<a href="${esc(P.links.cv)}">CV</a>` : ''}
       <a href="${esc(P.links.github)}" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="nav-cta" href="${url('about', '#contact')}">Contact</a>
     </div>
