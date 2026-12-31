@@ -11,6 +11,7 @@ A portfolio site where each featured project is a live demo built from its GitHu
 | `/` | `index.html`, `src/home.ts` | Landing page: pitch, at-a-glance stats, highlights, selected work, skills and contact |
 | `/projects/` | `projects/index.html`, `src/projects.ts` | Every featured project with its demo, a filter (`/` focuses it, `?q=` pre-fills it) and the other public repos |
 | `/about/` | `about/index.html`, `src/about.ts` | About page: what I do, how I work, education, skills, contact |
+| `/agentwatch/` | `agentwatch/index.html`, `src/agentwatch.ts` | Product page for agentwatch, with a command checker and the live app |
 
 Shared nav, footer and contact buttons live in `src/shared.ts`. Old `/#<repo>` links redirect to `/projects/#<repo>`.
 

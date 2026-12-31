@@ -10,7 +10,8 @@ export function mountAgentwatch(root: HTMLElement, repo: string) {
   root.innerHTML = `
     <div class="aw-tabs">${views.map(([id, label], i) => `<button class="btn" data-view="${id}" aria-pressed="${i === 0}">${label}</button>`).join('')}</div>
     <iframe class="aw-frame" sandbox="allow-scripts allow-popups" loading="lazy" title="${esc(repo)} demo" src="${src('how')}"></iframe>
-    <p class="demo-note">The real interface with made-up sessions. Every finding comes from running them through the project's own rules.</p>`;
+    <p class="demo-note">The real interface with made-up sessions. Every finding comes from running them through the project's own rules.
+      <a href="${import.meta.env.BASE_URL}agentwatch/">More about agentwatch</a></p>`;
   const frame = root.querySelector('iframe')!;
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('.aw-tabs .btn')];
   for (const b of buttons) b.onclick = () => {

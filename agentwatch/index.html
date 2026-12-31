@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agentwatch: guardrails for AI coding agents</title>
+  <meta name="description" content="agentwatch checks every Claude Code and Codex tool call before it runs. It blocks destructive commands, asks about risky ones and keeps a log you can search." />
+  <link rel="canonical" href="https://connornmfinlay.github.io/agentwatch/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://connornmfinlay.github.io/agentwatch/" />
+  <meta property="og:title" content="agentwatch: guardrails for AI coding agents" />
+  <meta property="og:description" content="Check every Claude Code and Codex tool call before it runs." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/connornmfinlay/agentwatch/master/docs/images/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1117'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%237ee787'>&gt;_</text></svg>" />
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="aw">
+    <header class="aw-hero">
+      <div>
+        <p class="aw-name">agentwatch</p>
+        <h1>Stop a coding agent before it does damage</h1>
+        <p class="aw-lead">agentwatch checks every Claude Code and Codex tool call before it runs. It blocks destructive
+          commands, asks you about risky ones and logs the rest.</p>
+        <div class="ctas">
+          <a class="cta primary" href="#install">Install</a>
+          <a class="cta" href="#demo">Try the app</a>
+          <a class="cta" href="https://github.com/connornmfinlay/agentwatch">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="aw-console" id="console">
+        <p class="aw-console-title" id="pick">Pick a command an agent might run</p>
+        <div class="aw-picks" role="group" aria-labelledby="pick"></div>
+        <div class="aw-out" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Four answers to every command</h2>
+      <dl class="aw-actions">
+        <div><dt><b class="v deny">Block</b></dt><dd>The command never runs. Three blocks in ten minutes pause the agent until you resume it.</dd></div>
+        <div><dt><b class="v ask">Ask</b></dt><dd>Claude Code waits for your approval. Codex can't be made to ask, so there it is blocked.</dd></div>
+        <div><dt><b class="v alert">Alert</b></dt><dd>It runs, and the finding is recorded. Serious ones also raise a desktop notification.</dd></div>
+        <div><dt><b class="v log">Log</b></dt><dd>It runs as normal. Every call is kept in a log that stays on your machine.</dd></div>
+      </dl>
+    </section>
+
+    <section id="demo">
+      <h2>See what your agents did</h2>
+      <p class="aw-sub">This is the real app with made-up sessions. Click around, or pause every agent.</p>
+      <iframe class="aw-app" sandbox="allow-scripts allow-popups" loading="lazy" title="agentwatch app with made-up sessions"></iframe>
+    </section>
+
+    <section>
+      <h2>What it looks for</h2>
+      <div class="aw-rules">
+        <div><h3>Destruction</h3><ul><li>Deleting system, home or project folders</li><li>Formatting or overwriting a disk</li><li>Destroying infrastructure, namespaces or volumes</li><li>Rewriting a shared branch</li></ul></div>
+        <div><h3>Leaks</h3><ul><li>Reading private keys, tokens or passwords</li><li>Sending data out after reading credentials</li><li>Uploading to another machine</li><li>Publishing a package or repository</li></ul></div>
+        <div><h3>Getting round you</h3><ul><li>Turning agentwatch off</li><li>Starting another agent with its safety checks off</li><li>Changing which SSH keys can log in</li><li>Clearing shell history</li></ul></div>
+        <div><h3>Odd behaviour</h3><ul><li>Repeating the same call</li><li>Many failures in a row</li><li>Unusually fast bursts</li><li>Trying again after being blocked</li></ul></div>
+      </div>
+      <p class="aw-sub">Every rule can be changed, and you can add your own in one settings file. <code>agentwatch scan</code> runs the
+        rules over your past sessions, so you can see what you already missed.</p>
+    </section>
+
+    <section>
+      <h2>Works with the monitoring you have</h2>
+      <div class="aw-two">
+        <div><h3>Tested against the real software</h3>
+          <p>Prometheus, Grafana, Loki, OpenTelemetry Collector, Elasticsearch, Zabbix and Wazuh</p></div>
+        <div><h3>Supported, checked by message format</h3>
+          <p>Splunk, Datadog, PagerDuty, Slack, InfluxDB, StatsD, syslog and CEF, Nagios and Checkmk</p></div>
+      </div>
+      <p class="aw-sub">Commands and file paths stay on your machine unless you choose to send them.
+        <a href="https://github.com/connornmfinlay/agentwatch/blob/master/docs/integrations.md">Set up an integration</a></p>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p class="aw-sub">You need Linux and Python 3.12 or newer. There is nothing else to install. It is free to use under the MIT licence.</p>
+      <div class="aw-install">
+        <pre id="cmds"><code>git clone https://github.com/connornmfinlay/agentwatch
+cd agentwatch
+bin/agentwatch install
+bin/agentwatch doctor
+bin/agentwatch gui</code></pre>
+        <button class="btn" id="copy" type="button">Copy</button>
+      </div>
+      <p class="aw-sub">For Codex, run <code>/hooks</code> afterwards and trust them. To try it without blocking anything, set
+        <code>mode = "observe"</code>. To remove it, run <code>bin/agentwatch uninstall</code>.</p>
+    </section>
+
+    <section>
+      <h2>What it can't do</h2>
+      <ul class="aw-limits">
+        <li><b>It is a guardrail, not a sandbox.</b> It reads commands. It can't see inside a script the agent writes and then runs.</li>
+        <li><b>Agents run as you.</b> A determined one could get round it. For hard limits, use a container or a separate user as well.</li>
+        <li><b>If agentwatch itself fails, the call goes ahead,</b> so a bug can't lock up your agents. <code>doctor</code> tells you when that happens.</li>
+      </ul>
+    </section>
+  </main>
+  <div id="foot"></div>
+  <script type="module" src="/src/agentwatch.ts"></script>
+</body>
+</html>
