@@ -14,7 +14,7 @@ const live = D.featured.filter(hasDemo);
 const pick = (names: string[]) => names.map((n) => D.featured.find((f) => f.repo === n)).filter(Boolean) as Featured[];
 // A cross-section of the strongest work; falls back to whatever is featured first.
 const selected = (() => {
-  const s = pick(['devops-agent-platform', 'gpu-fleet-ansible', 'homelab', 'wazuh-cluster-ansible', 'edge-gateway-ansible', 'maas-terraform-gpu']);
+  const s = pick(['devops-agent-platform', 'gpu-fleet-ansible', 'low-battery', 'homelab', 'wazuh-cluster-ansible', 'edge-gateway-ansible']);
   return s.length >= 3 ? s : D.featured.slice(0, 6);
 })();
 const sectionTitle = (id: string) => P.sections.find((s) => s.id === id)?.title || '';
