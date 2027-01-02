@@ -20,7 +20,7 @@ export const P = D.profile;
 export const BASE = import.meta.env.BASE_URL;
 export const url = (page: '' | 'projects' | 'about', hash = '') => `${BASE}${page ? `${page}/` : ''}${hash}`;
 
-export const hasDemo = (f: Featured) => f.demo !== 'none' && Boolean(f.demoData || f.demo === 'agent' || f.demo === 'app' || (f.demo === 'game' && f.play));
+export const hasDemo = (f: Featured) => f.demo !== 'none' && Boolean(f.demoData || f.demo === 'agent' || f.demo === 'app' || (f.demo === 'game' && f.play) || (f.demo === 'page' && f.site));
 
 export function contactButtons(primary = false, github = true) {
   const L = P.links;

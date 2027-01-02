@@ -1,3 +1,4 @@
+import './page.css';
 import type { Featured } from '../shared';
 import { esc, sleep, Term } from '../util';
 
@@ -202,4 +203,11 @@ export function mountGame(root: HTMLElement, { repo, play, site, poster, board }
   root.querySelector<HTMLButtonElement>('.launch')!.onclick = () => {
     root.querySelector('.screen')!.innerHTML = `<iframe src="${esc(play)}" title="${esc(repo)}" allow="fullscreen; autoplay; screen-wake-lock"></iframe>`;
   };
+}
+
+/** A project with a website of its own: a picture of it that opens it. */
+export function mountPage(root: HTMLElement, { repo, site, poster, board }: Featured) {
+  root.innerHTML = `
+    <a class="page-shot" href="${esc(site)}"><img src="${esc(poster)}" alt="${esc(repo)} website" loading="lazy" width="1680" height="960" /><span class="btn">Open the replay</span></a>
+    <p class="demo-note"><a href="${esc(site)}">Website</a>${board ? ` · <a href="${esc(board)}" target="_blank" rel="noopener">Project board</a>` : ''}</p>`;
 }

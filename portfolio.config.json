@@ -31,6 +31,7 @@
       "items": [
         "Ansible",
         "Terraform",
+        "Argo CD",
         "Packer",
         "cloud-init",
         "MAAS"
@@ -101,6 +102,22 @@
         "AWS",
         "GitOps",
         "LLM agents"
+      ]
+    },
+    {
+      "repo": "k8s-recovery-lab",
+      "section": "platform",
+      "demo": "page",
+      "site": "https://connornmfinlay.github.io/k8s-recovery-lab/",
+      "poster": "https://connornmfinlay.github.io/k8s-recovery-lab/replay.png",
+      "board": "https://github.com/users/connornmfinlay/projects/2",
+      "blurb": "A Kubernetes cluster that is broken on purpose in every pull request and has to recover by itself. Terraform builds it and Argo CD fills it from Git. GitHub Actions crashes pods, switches off a node, deletes a Service and ships a broken release, then measures what users would have noticed.",
+      "tags": [
+        "Kubernetes",
+        "Argo CD",
+        "Terraform",
+        "Prometheus",
+        "GitHub Actions"
       ]
     },
     {
