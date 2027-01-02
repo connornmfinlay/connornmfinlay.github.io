@@ -4,11 +4,11 @@ import { ago, esc, LANG_COLORS } from './util';
 import { mountAnsible, type AnsibleData } from './demos/ansible';
 import { mountTerraform, type TerraformData } from './demos/terraform';
 import { mountAgentwatch } from './demos/agentwatch';
-import { mountAgent, mountApp, mountGame, mountGpu, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
+import { mountAgent, mountApp, mountGame, mountGpu, mountPage, mountTree, mountZap, type GpuData, type TreeData, type ZapData } from './demos/misc';
 
 const DEMO_LABEL: Record<string, string> = {
   ansible: 'playbook run', terraform: 'plan & apply', tree: 'repo explorer', gpu: 'health check',
-  zap: 'security scan', agent: 'incident walkthrough', agentwatch: 'live demo', app: 'live app', game: 'playable',
+  zap: 'security scan', agent: 'incident walkthrough', agentwatch: 'live demo', app: 'live app', game: 'playable', page: 'failure replay',
 };
 
 function langBar(langs: [string, number][], cls = 'langbar') {
@@ -108,6 +108,7 @@ function render() {
         case 'agentwatch': return mountAgentwatch(el, f.repo);
         case 'agent': return mountAgent(el);
         case 'game': return mountGame(el, f);
+        case 'page': return mountPage(el, f);
         case 'app': return mountApp(el, f.repo, Boolean(f.web?.newTab));
       }
     };

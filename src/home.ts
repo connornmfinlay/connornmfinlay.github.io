@@ -14,7 +14,7 @@ const live = D.featured.filter(hasDemo);
 const pick = (names: string[]) => names.map((n) => D.featured.find((f) => f.repo === n)).filter(Boolean) as Featured[];
 // A cross-section of the strongest work; falls back to whatever is featured first.
 const selected = (() => {
-  const s = pick(['devops-agent-platform', 'gpu-fleet-ansible', 'low-battery', 'homelab', 'wazuh-cluster-ansible', 'edge-gateway-ansible']);
+  const s = pick(['k8s-recovery-lab', 'devops-agent-platform', 'low-battery', 'gpu-fleet-ansible', 'wazuh-cluster-ansible', 'edge-gateway-ansible']);
   return s.length >= 3 ? s : D.featured.slice(0, 6);
 })();
 const sectionTitle = (id: string) => P.sections.find((s) => s.id === id)?.title || '';
@@ -56,12 +56,12 @@ document.querySelector('#app')!.innerHTML = `
 
     <section class="selected">
       <div class="sec-head"><h2>Selected work</h2><a href="${url('projects')}">All ${D.featured.length} projects →</a></div>
-      <div class="work-grid">${selected.map((f) => `<a class="work" href="${url('projects', `#${esc(f.repo)}`)}">
+      <div class="work-grid">${selected.map((f) => `<a class="work" href="${f.demo === 'page' ? esc(f.site) : url('projects', `#${esc(f.repo)}`)}">
         <span class="work-sec">${esc(sectionTitle(f.section))}</span>
         <h3>${esc(f.repo)}</h3>
         <p>${esc(firstSentence(f.blurb))}</p>
         <div class="tags">${f.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-        <small>${hasDemo(f) ? '<i class="live-dot"></i>Interactive demo' : 'Project summary'}</small>
+        <small>${hasDemo(f) ? `<i class="live-dot"></i>${f.demo === 'page' ? 'Website with replay' : 'Interactive demo'}` : 'Project summary'}</small>
       </a>`).join('')}</div>
     </section>
 

@@ -1,0 +1,3 @@
+.page-shot { display: block; position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.page-shot img { display: block; width: 100%; height: auto; }
+.page-shot .btn { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; }
